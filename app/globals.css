@@ -1,1 +1,104 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #f0f4ff;
+  --surface: rgba(255, 255, 255, 0.65);
+  --surface-strong: rgba(255, 255, 255, 0.85);
+  --text: #0d0f1a;
+  --muted: rgba(13, 15, 26, 0.66);
+  --accent: #5b54e8;
+  --secondary: #0099bb;
+  --border: rgba(91, 84, 232, 0.2);
+}
+
+[data-theme='dark'] {
+  --bg: #080b14;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --text: #e8eaf6;
+  --muted: rgba(232, 234, 246, 0.72);
+  --accent: #6c63ff;
+  --secondary: #00d4ff;
+  --border: rgba(108, 99, 255, 0.28);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  font-family: var(--font-body), sans-serif;
+  background: radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 32%),
+    radial-gradient(circle at 80% 90%, color-mix(in srgb, var(--secondary) 12%, transparent), transparent 36%), var(--bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+.mono {
+  font-family: var(--font-mono), monospace;
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+}
+
+.section-grid {
+  width: min(1200px, 92vw);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.glitch-hover {
+  position: relative;
+}
+
+.glitch-hover:hover::before,
+.glitch-hover:hover::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.glitch-hover:hover::before {
+  transform: translateX(1px);
+  color: var(--secondary);
+  clip-path: inset(0 0 42% 0);
+}
+
+.glitch-hover:hover::after {
+  transform: translateX(-1px);
+  color: var(--accent);
+  clip-path: inset(58% 0 0 0);
+}
+
+.ring-rotate {
+  animation: ring-spin 8s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.blink-cursor::after {
+  content: '|';
+  margin-left: 0.2rem;
+  color: var(--secondary);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}

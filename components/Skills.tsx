@@ -1,89 +1,77 @@
 'use client';
 
-import { motion } from 'motion/react';
-import { 
-  Code2, 
-  Database, 
-  Layout, 
-  Server, 
-  Smartphone, 
-  Globe, 
-  Cpu, 
-  Zap,
-  Layers,
-  Wind,
-  Box,
-  Cloud
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { useMemo, useState } from 'react';
+import { Bot, Braces, Database, Wrench } from 'lucide-react';
 
-const skills = [
-  { name: 'Python', icon: Cpu, color: '#0ea5e9' },
-  { name: 'SQL', icon: Database, color: '#0ea5e9' },
-  { name: 'JavaScript', icon: Code2, color: '#0ea5e9' },
-  { name: 'HTML/CSS', icon: Layout, color: '#0ea5e9' },
-  { name: 'NumPy', icon: Zap, color: '#0ea5e9' },
-  { name: 'Pandas', icon: Database, color: '#0ea5e9' },
-  { name: 'Scikit-learn', icon: Cpu, color: '#0ea5e9' },
-  { name: 'Matplotlib', icon: Zap, color: '#0ea5e9' },
-  { name: 'Seaborn', icon: Wind, color: '#0ea5e9' },
-  { name: 'PostgreSQL', icon: Database, color: '#0ea5e9' },
-  { name: 'Firebase', icon: Cloud, color: '#0ea5e9' },
-  { name: 'GCP', icon: Globe, color: '#0ea5e9' },
-];
+const skillsByTab = {
+  languages: ['Python', 'SQL', 'HTML', 'CSS', 'JavaScript'],
+  frameworks: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'Scikit-learn'],
+  databases: ['SQL', 'Google Firebase', 'PostgreSQL'],
+  tools: ['Git', 'GitHub', 'MySQL Workbench', 'Google Cloud Platform', 'MS Excel', 'MS PowerPoint', 'MS Word'],
+  interests: ['LLM', 'Machine Learning', 'Autonomous AI', 'Agentic AI'],
+};
+
+const tabItems = [
+  { key: 'languages', label: 'Languages', icon: Braces },
+  { key: 'frameworks', label: 'Libraries', icon: Bot },
+  { key: 'databases', label: 'Databases', icon: Database },
+  { key: 'tools', label: 'Tools', icon: Wrench },
+  { key: 'interests', label: 'Interests', icon: Bot },
+] as const;
 
 export function Skills() {
-  return (
-    <section id="skills" className="py-32 px-4 relative overflow-hidden bg-[#050505]">
-      {/* Floating Elements */}
-      <motion.div
-        animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.5, 0.3] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] border border-[#0ea5e9]/10 rounded-full pointer-events-none"
-      />
-      
-      <div className="max-w-6xl mx-auto space-y-20 relative z-10">
-        <div className="text-center space-y-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="font-sans text-[11px] tracking-[0.4em] text-[#0ea5e9] uppercase font-semibold"
-          >
-            Technical Arsenal
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-serif font-light text-[#f5f2ed]"
-          >
-            TECH <span className="italic text-[#0ea5e9]">STACK</span>
-          </motion.h2>
-        </div>
+  const [active, setActive] = useState<(typeof tabItems)[number]['key']>('languages');
+  const activeSkills = useMemo(() => skillsByTab[active], [active]);
 
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-          {skills.map((skill, i) => (
-            <motion.div
-              key={skill.name}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
-              whileHover={{ 
-                y: -8, 
-                backgroundColor: 'rgba(14, 165, 233,0.05)', 
-                borderColor: 'rgba(14, 165, 233,0.2)',
-              }}
-              className="p-10 rounded-[24px] bg-[#0a0a0a] border border-white/5 flex flex-col items-center justify-center gap-6 group transition-all duration-500"
-            >
-              <div className="relative">
-                <div className="absolute inset-0 blur-xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 bg-[#0ea5e9]" />
-                <skill.icon className="w-10 h-10 text-[#0ea5e9]/60 group-hover:text-[#0ea5e9] group-hover:scale-110 transition-all duration-500" />
-              </div>
-              <span className="font-sans text-[10px] text-[#f5f2ed]/30 uppercase tracking-[0.2em] group-hover:text-[#0ea5e9] transition-colors duration-500 font-medium">{skill.name}</span>
-            </motion.div>
-          ))}
+  return (
+    <section id="skills" className="py-24 px-4">
+      <div className="section-grid">
+        <div className="col-span-12 space-y-6">
+          <h2 className="text-4xl md:text-6xl glitch-hover w-fit" data-text="Tech Arsenal">
+            Tech Arsenal
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {tabItems.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => setActive(tab.key)}
+                className={`rounded-full px-4 py-2 text-sm inline-flex items-center gap-2 transition ${
+                  active === tab.key
+                    ? 'bg-[var(--accent)] text-white'
+                    : 'glass text-[var(--text)] hover:bg-[color-mix(in_srgb,var(--accent)_16%,transparent)]'
+                }`}
+              >
+                <tab.icon size={14} />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <motion.div
+            key={active}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+          >
+            {activeSkills.map((skill, idx) => (
+              <motion.div
+                key={skill}
+                whileHover={{ y: -8, rotateX: 4, rotateY: -4 }}
+                className="glass rounded-xl p-4 min-h-24 flex flex-col justify-between border border-transparent hover:border-[var(--accent)] transition"
+              >
+                <span className="text-xs text-[var(--muted)]">Skill</span>
+                <h3 className="text-lg">{skill}</h3>
+                <div className="mt-2 h-2 rounded-full bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    whileInView={{ width: `${68 + (idx % 5) * 6}%` }}
+                    className="h-full bg-gradient-to-r from-[var(--accent)] to-[var(--secondary)]"
+                  />
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>
