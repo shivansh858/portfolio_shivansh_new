@@ -34,14 +34,14 @@ const projects = [
     desc: 'High-performance backend service with clean API architecture and secure data workflows.',
     extractLink: 'https://wedding-album-store.vercel.app/',
   },
-  {
-    title: 'Portfolio OS',
-    category: 'Showcase',
-    tech: ['Next.js', 'Framer Motion', 'Three.js'],
-    image: Portfolio,
-    desc: 'Interactive personal experience with immersive animation and adaptive theming.',
-    extractLink: '#',
-  },
+  // {
+  //   title: 'Portfolio OS',
+  //   category: 'Showcase',
+  //   tech: ['Next.js', 'Framer Motion', 'Three.js'],
+  //   image: Portfolio,
+  //   desc: 'Interactive personal experience with immersive animation and adaptive theming.',
+  //   extractLink: 'https://shivansh-portfolio-six.vercel.app/' ,
+  // },
 ];
 
 export function CaseFiles() {

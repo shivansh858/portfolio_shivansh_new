@@ -72,14 +72,27 @@ export function Hero() {
               href="#"
               className="rounded-full px-6 py-3 border border-[var(--accent)] text-[var(--text)] inline-flex items-center gap-2"
             >
-              Download Resume <Download size={16} />
+               <Download size={16} />
             </a>
           </div>
           <div className="flex items-center gap-4 pt-2">
-            {[Github, Linkedin, Mail].map((Icon, idx) => (
-              <a key={idx} href="#" className="glass rounded-full p-3 hover:-translate-y-1 transition-transform">
-                <Icon size={18} />
-              </a>
+            {[
+              { icon: Github, href: 'https://github.com/shivansh858' },
+              { icon: Linkedin, href: 'https://www.linkedin.com/in/shivansh-b2o0r0n5' },
+              { icon: Mail, href: 'mailto:connectwithshivansh@zohomail.in' }
+            ].map((item, idx) => (
+              <motion.a
+                key={idx}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ y: -4, scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 18 }}
+                className="glass rounded-full p-3 transition-transform"
+              >
+                <item.icon size={18} />
+              </motion.a>
             ))}
           </div>
         </div>

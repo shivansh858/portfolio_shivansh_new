@@ -35,23 +35,32 @@ export function Contact() {
           <p className="text-[var(--muted)]">
             I am open to internships, freelance collaboration, and ambitious product builds in AI and automation.
           </p>
-          <div className="flex items-center gap-3">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="flex items-center gap-3"
+          >
             {[
               { icon: Github, href: 'https://github.com/shivansh858' },
               { icon: Linkedin, href: 'https://www.linkedin.com/in/shivansh-b2o0r0n5' },
               { icon: Mail, href: 'mailto:connectwithshivansh@zohomail.in' },
             ].map((item, idx) => (
-              <a
+              <motion.a
                 key={idx}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
+                whileHover={{ y: -4, scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 18, delay: idx * 0.08 }}
                 className="glass rounded-full p-3 hover:shadow-[0_0_25px_color-mix(in_srgb,var(--accent)_35%,transparent)] transition"
               >
                 <item.icon size={18} />
-              </a>
+              </motion.a>
             ))}
-          </div>
+          </motion.div>
         </div>
         <motion.form
           action={onSubmit}
